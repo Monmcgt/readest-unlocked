@@ -24,17 +24,21 @@ export const getSubscriptionPlan = (token: string): UserPlan => {
   return data['plan'] || 'free';
 };
 
-export const getUserProfilePlan = (token: string): UserPlan => {
-  const data = jwtDecode<Token>(token) || {};
-  let plan = 'pro';
-  if (plan === 'free') {
-    const purchasedQuota = data['storage_purchased_bytes'] || 0;
-    if (purchasedQuota > 0) {
-      plan = 'purchase';
-    }
-  }
-  return plan;
-};
+export const getUserProfilePlan = (_: string): UserPlan => {
+  return 'pro';
+}
+
+// export const getUserProfilePlan = (token: string): UserPlan => {
+//   const data = jwtDecode<Token>(token) || {};
+//   let plan = data['plan'] || 'pro';
+//   if (plan === 'free') {
+//     const purchasedQuota = data['storage_purchased_bytes'] || 0;
+//     if (purchasedQuota > 0) {
+//       plan = 'purchase';
+//     }
+//   }
+//   return plan;
+// };
 
 /**
  * Plans that include the "Send to Readest via email" feature: Plus,
