@@ -686,7 +686,7 @@ jobs:
           # ("Not Found") into latest.json and clobbering the release asset with
           # invalid JSON, which then breaks tauri-action's updater merge on every
           # subsequent build.
-          if ! curl -fsSL --retry 5 --retry-all-errors https://github.com/readest/readest/releases/latest/download/latest.json -o latest.json; then
+          if ! curl -fsSL --retry 5 --retry-all-errors https://github.com/Monmcgt/readest-unlocked/releases/latest/download/latest.json -o latest.json; then
             echo "::error::Failed to download existing latest.json; aborting to avoid clobbering the release asset."
             exit 1
           fi
@@ -709,7 +709,7 @@ jobs:
             exit 1
           fi
 
-          portable_url="https://github.com/readest/readest/releases/download/${{ needs.get-release.outputs.release_tag }}/$bin_file"
+          portable_url="https://github.com/Monmcgt/readest-unlocked/releases/download/${{ needs.get-release.outputs.release_tag }}/$bin_file"
           portable_sig=$(cat $bin_file.sig)
 
           jq --arg url "$portable_url" \
@@ -743,7 +743,7 @@ jobs:
           # ("Not Found") into latest.json and clobbering the release asset with
           # invalid JSON, which then breaks tauri-action's updater merge on every
           # subsequent build.
-          if ! curl -fsSL --retry 5 --retry-all-errors https://github.com/readest/readest/releases/latest/download/latest.json -o latest.json; then
+          if ! curl -fsSL --retry 5 --retry-all-errors https://github.com/Monmcgt/readest-unlocked/releases/latest/download/latest.json -o latest.json; then
             echo "::error::Failed to download existing latest.json; aborting to avoid clobbering the release asset."
             exit 1
           fi
@@ -760,7 +760,7 @@ jobs:
             apk=Readest_${version}_${arch}.apk
             # A separate assignment so a missing .sig fails the step (set -e).
             sig=$(cat ${apk}.sig)
-            jq --arg url "https://github.com/readest/readest/releases/download/${tag}/${apk}" \
+            jq --arg url "https://github.com/Monmcgt/readest-unlocked/releases/download/${tag}/${apk}" \
                 --arg sig "$sig" \
                 --arg key "android-${arch}" \
                 '.platforms[$key] = {signature: $sig, url: $url}' latest.json > tmp.$$.json && mv tmp.$$.json latest.json
@@ -771,12 +771,3 @@ jobs:
 
           echo "Uploading updated latest.json to GitHub release"
           .github/scripts/retry.sh gh release upload "$tag" latest.json --clobber
-
-  upload-to-r2:
-    needs: [get-release, build-tauri, update-android-latest-json]
-    permissions:
-      contents: read
-    uses: ./.github/workflows/upload-to-r2.yml
-    with:
-      tag: ${{ needs.get-release.outputs.release_tag }}
-    secrets: inherit
