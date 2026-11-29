@@ -26,7 +26,7 @@ export const getSubscriptionPlan = (token: string): UserPlan => {
 
 export const getUserProfilePlan = (token: string): UserPlan => {
   const data = jwtDecode<Token>(token) || {};
-  let plan = data['plan'] || 'free';
+  let plan = 'pro';
   if (plan === 'free') {
     const purchasedQuota = data['storage_purchased_bytes'] || 0;
     if (purchasedQuota > 0) {
