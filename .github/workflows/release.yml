@@ -537,9 +537,6 @@ jobs:
 
           echo "Uploading $apk to GitHub release"
           ../../.github/scripts/retry.sh gh release upload ${{ needs.get-release.outputs.release_tag }} $apk --clobber
-          echo "Uploading signature to GitHub release"
-          pnpm tauri signer sign $apk
-          ../../.github/scripts/retry.sh gh release upload ${{ needs.get-release.outputs.release_tag }} $apk.sig --clobber
 
       - name: attest Android apk
         if: matrix.config.release == 'android'
